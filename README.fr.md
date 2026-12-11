@@ -53,7 +53,8 @@
 - **DV au maximum** : tout Pokémon obtenu par le joueur (capture, cadeau,
   PIKACHU de départ, envoi dans la boîte) a 15 dans chaque DV. Les Pokémon
   sauvages et ceux des dresseurs ne changent pas.
-- **Pokémon spéciaux** (EXP de stats au maximum, bonus conservé aux niveaux,
+- **Pokémon spéciaux** (repérés dans le résumé par un éclair pour le Super
+  PIKACHU et une étoile pour les « stars » ; EXP de stats au maximum, bonus conservé aux niveaux,
   évolutions et passages au PC, stats plafonnées à 999) :
   - **Super PIKACHU** (celui du PROF.CHEN) : stats ×1,5 et Ballon Lumière
     intégré (puissance des capacités ELECTRIK doublée). Dans une partie déjà

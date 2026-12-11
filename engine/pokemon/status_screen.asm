@@ -165,6 +165,7 @@ StatusScreen:
 	ld d, STATUS_SCREEN_STATS_BOX
 	call PrintStatsBox
 	call StatusScreen_PrintDVs
+	call StatusScreen_PrintSpecialMark
 	call Delay3
 	call GBPalNormal
 	hlcoord 1, 0
@@ -606,3 +607,17 @@ StatusScreen_PrintPikachuInfo:
 
 .happinessText db "AMITIE@"
 .moodText      db "HUMEUR@"
+
+; marque à gauche du nom : éclair pour le Super PIKACHU, étoile pour une « star »
+StatusScreen_PrintSpecialMark:
+	ld a, [wLoadedMonCatchRate]
+	ld b, '<BOLT>'
+	cp SUPER_MON_MARK
+	jr z, .place
+	ld b, '<STAR>'
+	cp STAR_MON_MARK
+	ret nz
+.place
+	hlcoord 8, 1
+	ld [hl], b
+	ret

@@ -166,6 +166,8 @@
 	charmap "+",         $cb
 	charmap "<BALL>",    $cc ; Poké Ball (déjà capturé)
 	charmap "%",         $cd
+	charmap "<STAR>",    $ce ; Pokémon « star »
+	charmap "<BOLT>",    $cf ; Super PIKACHU
 	charmap "'d",        $bb
 	charmap "'l",        $bc
 	charmap "'s",        $bd
