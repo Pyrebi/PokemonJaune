@@ -238,29 +238,38 @@ document.getElementById('exportGame').onclick = () => {
   say('Partie exportée (sauvegarde + état actuel)');
 };
 document.getElementById('importSav').addEventListener('change', async ev => {
-  const f = ev.target.files[0]; ev.target.value = '';
-  if (!f) return;
-  if (!romBytes) return say('Lance d\'abord le jeu');
-  const data = new Uint8Array(await f.arrayBuffer());
-  let imp, oldVersion = false;
-  const magic = data.length >= 12 && data[0] === 0x50 && data[1] === 0x4a && data[2] === 0x53 ? data[3] : 0;
-  if (magic === 0x32) { // PJS2 : l'état n'est repris que si la version du jeu est la même
-    const dv = new DataView(data.buffer), h = dv.getUint32(4, true), n = dv.getUint32(8, true), m = dv.getUint32(12 + n, true);
-    oldVersion = h !== romHash;
-    imp = { sram: data.slice(12, 12 + n), state: oldVersion ? null : data.slice(16 + n, 16 + n + m) };
-  } else if (magic === 0x31) { // PJS1 : version inconnue, l'état ferait figer le jeu
-    const dv = new DataView(data.buffer), n = dv.getUint32(4, true);
-    oldVersion = true;
-    imp = { sram: data.slice(8, 8 + n), state: null };
-  } else if (data.length >= 0x8000) {
-    imp = { sram: data.slice(0, 0x8000), state: null };
-  } else return popup('Fichier non reconnu (' + data.length + ' octets)');
-  pendingImport = imp;
-  await start(romBytes, romName); // redémarre avec la partie importée
-  say('En jeu');
-  popup(oldVersion
-    ? 'Partie importée : ' + f.name + '. Elle vient d\'une autre version du jeu : seule la sauvegarde faite en jeu (menu SAUVER) est reprise. Choisis CONTINUER.'
-    : 'Partie importée : ' + f.name + (imp.state ? ' (état restauré)' : ' (sauvegarde du jeu : choisis CONTINUER)'));
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+  if (!f) return popup('Aucun fichier reçu du sélecteur.');
+  if (!romBytes) return popup('Lance d\'abord le jeu, puis réessaie.');
+  try {
+    const data = new Uint8Array(await f.arrayBuffer());
+    let imp, oldVersion = false;
+    const magic = data.length >= 12 && data[0] === 0x50 && data[1] === 0x4a && data[2] === 0x53 ? data[3] : 0;
+    if (magic === 0x32) { // PJS2 : l'état n'est repris que si la version du jeu est la même
+      const dv = new DataView(data.buffer, data.byteOffset, data.byteLength), h = dv.getUint32(4, true), n = dv.getUint32(8, true), m = dv.getUint32(12 + n, true);
+      oldVersion = h !== romHash;
+      imp = { sram: data.slice(12, 12 + n), state: oldVersion ? null : data.slice(16 + n, 16 + n + m) };
+    } else if (magic === 0x31) { // PJS1 : version inconnue, l'état ferait figer le jeu
+      const dv = new DataView(data.buffer, data.byteOffset, data.byteLength), n = dv.getUint32(4, true);
+      oldVersion = true;
+      imp = { sram: data.slice(8, 8 + n), state: null };
+    } else if (data.length >= 0x8000) {
+      imp = { sram: data.slice(0, 0x8000), state: null };
+    } else return popup('Fichier non reconnu (' + f.name + ', ' + data.length + ' octets).');
+    pendingImport = imp;
+    await start(romBytes, romName); // redémarre avec la partie importée
+    // vérification : la sauvegarde du jeu est-elle bien en mémoire ?
+    const now = getSram(); let same = now.length > 0;
+    for (let i = 0; i < Math.min(now.length, imp.sram.length) && same; i++) if (now[i] !== imp.sram[i]) same = false;
+    say('En jeu');
+    if (!same) return popup('Échec : la sauvegarde n\'a pas pu être chargée dans l\'émulateur (' + f.name + ').');
+    popup(oldVersion
+      ? 'Partie importée : ' + f.name + '. Elle vient d\'une autre version du jeu : seule la sauvegarde faite en jeu (menu SAUVER) est reprise. Appuie sur START puis choisis CONTINUER.'
+      : 'Partie importée : ' + f.name + (imp.state ? ' (état restauré)' : ' (sauvegarde du jeu : START puis CONTINUER)'));
+  } catch (err) {
+    console.error(err);
+    popup('Erreur à l\'import de ' + f.name + ' : ' + (err && err.message ? err.message : err));
+  }
 });
 document.getElementById('fast').onclick = ev => {
   speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; ev.target.textContent = 'Vitesse x' + speed;
