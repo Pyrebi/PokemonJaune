@@ -102,9 +102,9 @@
   entrée « DEPLACER » (à la place de l'impression de BOITE) pour envoyer un
   Pokémon de la BOITE actuelle vers une autre BOITE sans passer par l'équipe
   (sauvegarde la partie, comme un changement de BOITE).
-- **Plus de choix exclusifs** : au MONT SELENITE on peut prendre les deux fossiles
-  (le SUPER NERD ne prend plus l'autre ; dans une partie où il l'avait pris, il
-  réapparaît), et au DOJO de SAFRANIA on peut prendre KICKLEE et TYGNON.
+- **Plus de choix exclusifs** : au MONT SELENITE, prendre un fossile donne aussi
+  l'autre (le SUPER NERD ne le prend plus ; dans une partie où il l'avait pris,
+  il réapparaît) ; au DOJO de SAFRANIA, prendre KICKLEE ou TYGNON donne les deux.
 - **Cadeau du PROF.CHEN** : la première fois qu'un PC est allumé (même celui de
   la chambre), 8 Pokémon emblématiques de la série arrivent au niveau 5 dans la
   BOITE, en Pokémon « stars » : CHENIPAN, ROUCOOL, KRABBY, FEROSINGE, TAUROS,

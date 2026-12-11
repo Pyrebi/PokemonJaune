@@ -250,6 +250,16 @@ FightingDojoHitmonleePokeBallText:
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 	SetEvents EVENT_GOT_HITMONLEE, EVENT_DEFEATED_FIGHTING_DOJO
+; TYGNON est donné en même temps
+	CheckEvent EVENT_GOT_HITMONCHAN
+	jr nz, .done
+	lb bc, HITMONCHAN, 30
+	call GivePokemon
+	jr nc, .done
+	SetEvent EVENT_GOT_HITMONCHAN
+	ld a, TOGGLE_FIGHTING_DOJO_GIFT_2
+	ld [wToggleableObjectIndex], a
+	predef HideObject
 .done
 	jp TextScriptEnd
 
@@ -282,6 +292,16 @@ FightingDojoHitmonchanPokeBallText:
 
 	; once Poké Ball is taken, hide sprite
 	ld a, TOGGLE_FIGHTING_DOJO_GIFT_2
+	ld [wToggleableObjectIndex], a
+	predef HideObject
+; KICKLEE est donné en même temps
+	CheckEvent EVENT_GOT_HITMONLEE
+	jr nz, .done
+	lb bc, HITMONLEE, 30
+	call GivePokemon
+	jr nc, .done
+	SetEvent EVENT_GOT_HITMONLEE
+	ld a, TOGGLE_FIGHTING_DOJO_GIFT_1
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 .done

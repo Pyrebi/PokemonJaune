@@ -563,7 +563,17 @@ MtMoonB2FDomeFossilText:
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 	SetEvent EVENT_GOT_DOME_FOSSIL
-; (le SUPER NERD ne prend plus l'autre fossile : on peut avoir les deux)
+; l'autre fossile est donné en même temps (le SUPER NERD ne le prend plus)
+	CheckEvent EVENT_GOT_HELIX_FOSSIL
+	jr nz, .done
+	lb bc, HELIX_FOSSIL, 1
+	call GiveItem
+	jr nc, .done
+	call MtMoonB2FReceivedFossilText
+	ld a, TOGGLE_MT_MOON_B2F_FOSSIL_2
+	ld [wToggleableObjectIndex], a
+	predef HideObject
+	SetEvent EVENT_GOT_HELIX_FOSSIL
 .done
 	jp TextScriptEnd
 
@@ -589,7 +599,17 @@ MtMoonB2FHelixFossilText:
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 	SetEvent EVENT_GOT_HELIX_FOSSIL
-; (le SUPER NERD ne prend plus l'autre fossile : on peut avoir les deux)
+; l'autre fossile est donné en même temps (le SUPER NERD ne le prend plus)
+	CheckEvent EVENT_GOT_DOME_FOSSIL
+	jr nz, .done
+	lb bc, DOME_FOSSIL, 1
+	call GiveItem
+	jr nc, .done
+	call MtMoonB2FReceivedFossilText
+	ld a, TOGGLE_MT_MOON_B2F_FOSSIL_1
+	ld [wToggleableObjectIndex], a
+	predef HideObject
+	SetEvent EVENT_GOT_DOME_FOSSIL
 .done
 	jp TextScriptEnd
 
