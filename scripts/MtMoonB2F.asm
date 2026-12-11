@@ -1,5 +1,6 @@
 MtMoonB2F_Script:
 	call EnableAutoTextBoxDrawing
+	call MtMoonB2FShowOtherFossil
 	ld hl, MtMoon3TrainerHeaders
 	ld de, MtMoonB2F_ScriptPointers
 	ld a, [wMtMoonB2FCurScript]
@@ -72,6 +73,28 @@ MtMoonB2F_ScriptPointers:
 	dw_const MtMoonB2FScript13,                        SCRIPT_MTMOONB2F_SCRIPT13
 	dw_const MtMoonB2FScript14,                        SCRIPT_MTMOONB2F_SCRIPT14
 	dw_const MtMoonB2FScript15,                        SCRIPT_MTMOONB2F_SCRIPT15
+
+; parties où le SUPER NERD avait pris l'autre fossile : le faire réapparaître
+MtMoonB2FShowOtherFossil:
+	CheckEvent EVENT_GOT_DOME_FOSSIL
+	jr z, .noDome
+	CheckEvent EVENT_GOT_HELIX_FOSSIL
+	ret nz ; les deux déjà pris
+	ld hl, wToggleableObjectFlags + (TOGGLE_MT_MOON_B2F_FOSSIL_2 >> 3)
+	bit TOGGLE_MT_MOON_B2F_FOSSIL_2 & 7, [hl]
+	ret z ; déjà visible
+	ld a, TOGGLE_MT_MOON_B2F_FOSSIL_2
+	jr .show
+.noDome
+	CheckEvent EVENT_GOT_HELIX_FOSSIL
+	ret z ; aucun pris
+	ld hl, wToggleableObjectFlags + (TOGGLE_MT_MOON_B2F_FOSSIL_1 >> 3)
+	bit TOGGLE_MT_MOON_B2F_FOSSIL_1 & 7, [hl]
+	ret z
+	ld a, TOGGLE_MT_MOON_B2F_FOSSIL_1
+.show
+	ld [wToggleableObjectIndex], a
+	predef_jump ShowObject
 
 MtMoonB2FDefaultScript:
 IF DEF(_DEBUG)
@@ -540,8 +563,7 @@ MtMoonB2FDomeFossilText:
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 	SetEvent EVENT_GOT_DOME_FOSSIL
-	ld a, SCRIPT_MTMOONB2F_MOVE_SUPER_NERD
-	call MtMoonB2FSetScript
+; (le SUPER NERD ne prend plus l'autre fossile : on peut avoir les deux)
 .done
 	jp TextScriptEnd
 
@@ -567,8 +589,7 @@ MtMoonB2FHelixFossilText:
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 	SetEvent EVENT_GOT_HELIX_FOSSIL
-	ld a, SCRIPT_MTMOONB2F_MOVE_SUPER_NERD
-	call MtMoonB2FSetScript
+; (le SUPER NERD ne prend plus l'autre fossile : on peut avoir les deux)
 .done
 	jp TextScriptEnd
 
