@@ -481,7 +481,17 @@ PrintListMenuEntries::
 	call IsKeyItem ; check if item is unsellable
 	ld a, [wIsKeyItem]
 	and a ; is the item unsellable?
-	jr nz, .skipPrintingItemQuantity ; if so, don't print the quantity
+	jr z, .printQuantity
+; objet clé : pour une CT/CS, nom de la capacité à la place de la quantité
+	push de
+	push hl
+	ld d, h
+	ld e, l
+	farcall PrintTMHMMoveNameBelow
+	pop hl
+	pop de
+	jr .skipPrintingItemQuantity
+.printQuantity
 	push hl
 	ld bc, SCREEN_WIDTH + 8 ; 1 row down and 8 columns right
 	add hl, bc

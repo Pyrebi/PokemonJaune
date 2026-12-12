@@ -21,7 +21,8 @@
   GANTS (FORCE) et LAMPE (FLASH), donnés avec la CS correspondante. Ils
   s'utilisent depuis le sac, ou avec A devant un arbuste, l'eau ou un rocher
   (« Utiliser ...? »), avec les mêmes conditions que les CS (badges compris).
-- **Sac par poches** : OBJETS, BALLS, RARES et CT/CS (Gauche/Droite pour changer).
+- **Sac par poches** : OBJETS, BALLS, RARES et CT/CS (Gauche/Droite pour changer) ;
+  dans les listes d'objets, le nom de la capacité s'affiche sous chaque CT/CS.
   60 lignes au lieu de 20 ; les 55 CT/CS sont stockées à part (1 bit chacune)
   et ne prennent donc pas de place. Les CT/CS ne se jettent ni ne se vendent.
   Ce changement rend les sauvegardes des versions précédentes incompatibles.

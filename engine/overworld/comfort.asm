@@ -114,3 +114,29 @@ PokedexShowBaseStats::
 	db   "PV        ATQ"
 	next "DEF       VIT"
 	next "SPE       TOT@"
+
+; liste d'objets : si [wNamedObjectIndex] est une CT/CS, écrit le nom de sa
+; capacité sur la ligne sous le nom de l'objet (de = position du nom)
+PrintTMHMMoveNameBelow::
+	ld a, [wNamedObjectIndex]
+	cp HM01
+	ret c
+	push af
+	sub TM01
+	jr nc, .tm
+	add TM01 - HM01 + NUM_TMS ; CS : numéros 51 à 55
+.tm
+	inc a
+	ld [wTempTMHM], a
+	push de
+	callfar TMToMove
+	ld a, [wTempTMHM]
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	pop hl
+	ld bc, SCREEN_WIDTH + 1
+	add hl, bc
+	call PlaceString
+	pop af
+	ld [wNamedObjectIndex], a
+	ret
