@@ -58,7 +58,7 @@
   PIKACHU et une étoile pour les « stars » ; 3 PP Plus sur chaque capacité,
   appliqués à chaque soin ; EXP de stats au maximum, bonus conservé aux niveaux,
   évolutions et passages au PC, stats plafonnées à 999) :
-  - **Super PIKACHU** (celui du PROF.CHEN) : stats ×1,5 et Ballon Lumière
+  - **Super PIKACHU** (celui du PROF.CHEN) : stats ×1,5, Ballon Lumière, et peut apprendre SURF (CS03 ou MAITRE CAPA.) comme le PIKACHU surfeur
     intégré (puissance des capacités ELECTRIK doublée). Dans une partie déjà
     commencée, il est mis à niveau au moment de CONTINUER ;
   - **Pokémon « stars »** : stats ×1,25 pour tous les Pokémon obtenus hors combat

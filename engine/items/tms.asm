@@ -1,5 +1,20 @@
 ; tests if mon [wCurPartySpecies] can learn move [wMoveNum]
 CanLearnTM:
+; le Super PIKACHU (PIKACHU de départ) peut apprendre SURF, comme le PIKACHU
+; surfeur de l'événement d'origine
+	ld a, [wMoveNum]
+	cp SURF
+	jr nz, .normal
+	ld a, [wWhichPokemon]
+	ld hl, wPartyMon1CatchRate
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld a, [hl]
+	cp SUPER_MON_MARK
+	jr nz, .normal
+	ld c, 1
+	ret
+.normal
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call GetMonHeader

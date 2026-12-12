@@ -193,6 +193,17 @@ BuildRelearnableMovesList:
 	pop hl
 	dec b
 	jr nz, .startingMovesLoop
+; Super PIKACHU : SURF (PIKACHU surfeur)
+	ld a, [wWhichPokemon]
+	ld hl, wPartyMon1CatchRate
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld a, [hl]
+	cp SUPER_MON_MARK
+	jr nz, .notSuperPikachu
+	ld a, SURF
+	call AddRelearnableMove
+.notSuperPikachu
 ; après la Ligue : toutes les capacités CT/CS que l'espèce peut apprendre
 	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
 	jr z, .noTMs
