@@ -46,6 +46,7 @@ DEF BONUS_EXP_MASK           EQU %110 ; multiplicateur d'EXP (x1, x2, x3, x5)
 DEF BIT_BONUS_AUTORUN        EQU 3 ; course sans tenir B
 DEF BIT_BONUS_NO_ENCOUNTERS  EQU 4 ; pas de rencontres sauvages
 DEF BIT_BONUS_MONEY_X2       EQU 5 ; argent x2 contre les dresseurs
+DEF BIT_BONUS_EXP_SHARE      EQU 6 ; EXP partagée (non-combattants : moitié)
 
 ; wPrinterSettings
 DEF PRINTER_BRIGHTNESS_LIGHTEST EQU $0

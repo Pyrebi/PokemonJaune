@@ -10,8 +10,9 @@
 	const OPT_AUTORUN      ; 7
 	const OPT_ENCOUNTERS   ; 8
 	const OPT_MONEY        ; 9
-	const OPT_CANCEL       ; 10
-DEF NUM_OPTIONS EQU const_value ; 11
+	const OPT_EXP_SHARE    ; 10
+	const OPT_CANCEL       ; 11
+DEF NUM_OPTIONS EQU const_value ; 12
 DEF OPTIONS_TOP_ROW EQU 3 ; une option par ligne à partir de cette ligne
 
 DisplayOptionMenu_:
@@ -57,6 +58,7 @@ OptionMenuJumpTable:
 	dw OptionsMenu_AutoRun
 	dw OptionsMenu_Encounters
 	dw OptionsMenu_Money
+	dw OptionsMenu_ExpShare
 	dw OptionsMenu_Cancel
 
 DEF NUM_TEXT_SPEED_OPTS EQU 4
@@ -385,6 +387,11 @@ OptionsMenu_Encounters: ; RENCONTRES : OUI = bit à 0
 OptionsMenu_Money:
 	lb bc, 0, 1 << BIT_BONUS_MONEY_X2
 	hlcoord 14, OPTIONS_TOP_ROW + 9
+	jr OptionsMenu_BonusToggle
+
+OptionsMenu_ExpShare:
+	lb bc, 0, 1 << BIT_BONUS_EXP_SHARE
+	hlcoord 14, OPTIONS_TOP_ROW + 10
 ; fallthrough
 
 ; c = bit dans wBonusOptions, hl = position de la valeur,
@@ -562,7 +569,8 @@ AllOptionsText:
 	next "MULTI. EXP :"
 	next "COURSE AUTO:"
 	next "RENCONTRES :"
-	next "ARGENT ×2  :@"
+	next "ARGENT ×2  :"
+	next "EXP PARTAGE:@"
 
 OptionMenuCancelText:
 	db "RETOUR@"

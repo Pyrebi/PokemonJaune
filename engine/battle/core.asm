@@ -824,6 +824,19 @@ FaintEnemyPokemon:
 	call SaveScreenTilesToBuffer1
 	xor a
 	ld [wBattleResult], a
+; option EXP PARTAGEE : combattants comme d'habitude, puis moitié pour les autres
+	ld a, [wBonusOptions]
+	bit BIT_BONUS_EXP_SHARE, a
+	jr z, .noExpShare
+	ld a, [wPartyGainExpFlags]
+	ld d, a
+	push de
+	xor a
+	ld [wBoostExpByExpAll], a
+	callfar GainExperience
+	pop de
+	jpfar GiveExpShareToParty
+.noExpShare
 	ld b, EXP_ALL
 	call IsItemInBag
 	push af

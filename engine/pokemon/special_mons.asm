@@ -44,6 +44,9 @@ MarkSpecialMon::
 	dec b
 	jr nz, .statExpLoop
 	pop hl
+	push hl
+	call SetPPUpsOfMon
+	pop hl
 	ret
 
 MarkSpecialMonFromDE::
@@ -245,3 +248,105 @@ GivePCStarMons::
 PCGiftMons:
 	db SNORLAX, GRIMER, GASTLY, TAUROS, MANKEY, KRABBY, PIDGEY, CATERPIE, -1
 .end
+
+; Pokémon spéciaux de l'équipe : 3 PP Plus sur chaque capacité (bits PP_UP_MASK),
+; les PP correspondants sont ajoutés ensuite par HealParty (RestoreBonusPP)
+SetSpecialMonsPPUps::
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld c, a
+	ld hl, wPartyMon1
+.monLoop
+	push hl
+	ld de, MON_CATCH_RATE
+	add hl, de
+	ld a, [hl]
+	cp SUPER_MON_MARK
+	jr z, .special
+	cp STAR_MON_MARK
+	jr nz, .next
+.special
+	pop hl
+	push hl
+	call SetPPUpsOfMon
+.next
+	pop hl
+	ld de, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	dec c
+	jr nz, .monLoop
+	ret
+
+; hl = début de la structure du #MON : bits PP Plus au maximum pour ses capacités
+SetPPUpsOfMon:
+	push bc
+	ld de, MON_MOVES
+	add hl, de
+	ld b, NUM_MOVES
+.moveLoop
+	ld a, [hl]
+	and a
+	jr z, .nextMove
+	push hl
+	ld de, MON_PP - MON_MOVES
+	add hl, de
+	ld a, [hl]
+	or PP_UP_MASK
+	ld [hl], a
+	pop hl
+.nextMove
+	inc hl
+	dec b
+	jr nz, .moveLoop
+	pop bc
+	ret
+
+; EXP PARTAGEE : chaque #MON en forme qui n'a pas combattu gagne la moitié de
+; l'EXP (après celle des combattants). d = #MON ayant combattu (bits)
+GiveExpShareToParty::
+	ld hl, wEnemyMonBaseStats
+	ld b, wEnemyMonBaseExp + 1 - wEnemyMonBaseStats
+.halve
+	srl [hl]
+	inc hl
+	dec b
+	jr nz, .halve
+	ld a, TRUE
+	ld [wBoostExpByExpAll], a
+	ld e, 0
+.loop
+	ld a, [wPartyCount]
+	cp e
+	jr z, .done
+	push de
+	ld a, d
+	ld b, e
+	inc b
+.shift
+	dec b
+	jr z, .tested
+	rrca
+	jr .shift
+.tested
+	and 1
+	jr nz, .skip ; a combattu : déjà servi
+	ld a, 1
+	ld b, e
+	inc b
+.mask
+	dec b
+	jr z, .gotMask
+	add a
+	jr .mask
+.gotMask
+	ld [wPartyGainExpFlags], a
+	callfar GainExperience
+.skip
+	pop de
+	inc e
+	jr .loop
+.done
+	xor a
+	ld [wBoostExpByExpAll], a
+	ret

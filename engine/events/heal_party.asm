@@ -1,5 +1,6 @@
 HealParty:
 ; Restore HP and PP.
+	farcall SetSpecialMonsPPUps ; Pokémon spéciaux : 3 PP Plus sur chaque capacité
 
 	ld hl, wPartySpecies
 	ld de, wPartyMon1HP

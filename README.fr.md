@@ -54,7 +54,8 @@
   PIKACHU de départ, envoi dans la boîte) a 15 dans chaque DV. Les Pokémon
   sauvages et ceux des dresseurs ne changent pas.
 - **Pokémon spéciaux** (repérés dans le résumé par un éclair pour le Super
-  PIKACHU et une étoile pour les « stars » ; EXP de stats au maximum, bonus conservé aux niveaux,
+  PIKACHU et une étoile pour les « stars » ; 3 PP Plus sur chaque capacité,
+  appliqués à chaque soin ; EXP de stats au maximum, bonus conservé aux niveaux,
   évolutions et passages au PC, stats plafonnées à 999) :
   - **Super PIKACHU** (celui du PROF.CHEN) : stats ×1,5 et Ballon Lumière
     intégré (puissance des capacités ELECTRIK doublée). Dans une partie déjà
@@ -74,7 +75,8 @@
   quelques niveaux en plus en début de jeu.
 - **Options bonus supplémentaires** : COURSE AUTO (courir sans tenir B, B fait
   alors marcher), RENCONTRES (NON = aucune rencontre sauvage, comme un Repousse
-  infini) et ARGENT ×2 (contre les dresseurs). L'écran OPTIONS passe à une
+  infini), ARGENT ×2 (contre les dresseurs) et EXP PARTAGE (les Pokémon qui
+  n'ont pas combattu gagnent la moitié de l'EXP, comme dans les jeux récents). L'écran OPTIONS passe à une
   option par ligne.
 - **Petits plus** : la pêche mord toujours ; PIERRE LUNE (CENTRE COMMERCIAL 4e)
   et SUPER BONBON (5e) en vente à CELADOPOLE ; le type des capacités (abrégé)
