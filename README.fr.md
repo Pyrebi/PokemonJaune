@@ -47,6 +47,7 @@
   - combats plus rapides : barre de PV deux fois plus rapide et pauses
     raccourcies (animations inchangées) ;
   - entrée « SOIGNER » du PC : soigne toute l'équipe.
+  - entrée « PC » dans le menu START : ouvre le PC (boîtes, objets, MAITRE CAPA., SOIGNER) n'importe où.
 - **Corrections de bugs d'origine** :
   - les capacités SPECTRE sont super efficaces contre PSY (au lieu de sans effet) ;
   - PUISSANCE double les chances de coup critique (au lieu de les diviser par 4) ;

@@ -674,6 +674,11 @@ StartMenu_SaveReset::
 	call LoadScreenTilesFromBuffer2
 	jp HoldTextDisplayOpen
 
+StartMenu_PC::
+; PC accessible depuis le menu START
+	callfar ActivatePC
+	jp CloseStartMenu
+
 StartMenu_Option::
 	xor a
 	ldh [hAutoBGTransferEnabled], a

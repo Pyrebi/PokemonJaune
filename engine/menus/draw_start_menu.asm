@@ -3,11 +3,11 @@ DrawStartMenu::
 	CheckEvent EVENT_GOT_POKEDEX
 ; menu with pokedex
 	hlcoord 10, 0
-	lb bc, 14, 8
+	lb bc, 16, 8 ; +1 entrée : PC
 	jr nz, .drawTextBoxBorder
 ; shorter menu if the player doesn't have the pokedex
 	hlcoord 10, 0
-	lb bc, 12, 8
+	lb bc, 14, 8
 .drawTextBoxBorder
 	call TextBoxBorder
 	ld a, PAD_DOWN | PAD_UP | PAD_START | PAD_B | PAD_A
@@ -26,12 +26,12 @@ DrawStartMenu::
 	hlcoord 12, 2
 	CheckEvent EVENT_GOT_POKEDEX
 ; case for not having pokedex
-	ld a, $06
+	ld a, $07
 	jr z, .storeMenuItemCount
 ; case for having pokedex
 	ld de, StartMenuPokedexText
 	call PrintStartMenuItem
-	ld a, $07
+	ld a, $08
 .storeMenuItemCount
 	ld [wMaxMenuItem], a ; number of menu items
 	ld de, StartMenuPokemonText
@@ -50,6 +50,8 @@ DrawStartMenu::
 .printSaveOrResetText
 	call PrintStartMenuItem
 	ld de, StartMenuOptionText
+	call PrintStartMenuItem
+	ld de, StartMenuPCText
 	call PrintStartMenuItem
 	ld de, StartMenuExitText
 	call PlaceString
@@ -77,6 +79,9 @@ StartMenuExitText:
 
 StartMenuOptionText:
 	db "OPTIONS@"
+
+StartMenuPCText:
+	db "PC@"
 
 PrintStartMenuItem:
 	push hl

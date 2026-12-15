@@ -19,7 +19,7 @@ DisplayPCMainMenu::
 	ld a, b
 	add a
 	ld b, a ; hauteur = 2 lignes par entrée
-	ld c, 14
+	ld c, 16 ; assez large pour « PC DU PROF.CHEN »
 	hlcoord 0, 0
 	call TextBoxBorder
 	call UpdateSprites
