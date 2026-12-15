@@ -11,6 +11,7 @@ WardensHouse_TextPointers:
 
 WardensHouseWardenText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_WARDEN
 	CheckEvent EVENT_GOT_HM04
 	jr nz, .got_item
 	ld b, GOLD_TEETH

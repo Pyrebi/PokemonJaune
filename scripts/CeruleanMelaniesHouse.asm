@@ -11,6 +11,7 @@ CeruleanMelaniesHouse_TextPointers:
 
 CeruleanMelaniesHouseMelanieText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_MELANIE
 	ld a, $1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	CheckEvent EVENT_GOT_BULBASAUR_IN_CERULEAN

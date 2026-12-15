@@ -9,6 +9,7 @@ RedsHouse1F_TextPointers:
 
 RedsHouse1FMomText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_MOM
 	callfar RedsHouse1FPrintMomText
 	jp TextScriptEnd
 

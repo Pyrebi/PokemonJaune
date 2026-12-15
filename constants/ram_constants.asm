@@ -179,3 +179,23 @@ DEF NUM_BADGES EQU const_value
 
 ; rLCDC
 DEF LCDC_DEFAULT EQU LCDC_ON | LCDC_WIN_9C00 | LCDC_WIN_ON | LCDC_BLOCK21 | LCDC_BG_9800 | LCDC_OBJ_8 | LCDC_OBJ_ON | LCDC_BG_ON
+
+; cadeaux des personnages après la Ligue (EVENT_POST_LEAGUE_GIFT_MOM + n, voir PostLeagueGift)
+	const_def
+	const POST_LEAGUE_GIFT_MOM        ; M. MIME
+	const POST_LEAGUE_GIFT_BILL       ; MELOFEE
+	const POST_LEAGUE_GIFT_FUJI       ; OSSELAIT
+	const POST_LEAGUE_GIFT_CHANSEY    ; LEVEINARD (JOELLE, JADIELLE)
+	const POST_LEAGUE_GIFT_JENNY      ; CANINOS
+	const POST_LEAGUE_GIFT_COPYCAT    ; METAMORPH
+	const POST_LEAGUE_GIFT_JIGGLYPUFF ; RONDOUDOU
+	const POST_LEAGUE_GIFT_MELANIE    ; SABELETTE
+	const POST_LEAGUE_GIFT_WARDEN     ; KANGOUREX
+DEF NUM_POST_LEAGUE_GIFTS EQU const_value
+
+; au début d'un text_asm : cadeau du personnage après la Ligue (voir PostLeagueGift)
+MACRO post_league_gift
+	ld e, \1
+	callfar PostLeagueGift
+	jp c, TextScriptEnd
+ENDM

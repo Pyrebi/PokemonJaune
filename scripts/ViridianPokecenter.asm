@@ -26,5 +26,6 @@ ViridianPokecenterLinkReceptionistText:
 
 ViridianPokeCenterChanseyText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_CHANSEY
 	callfar PokecenterChanseyText
 	jp TextScriptEnd

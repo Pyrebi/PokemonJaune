@@ -272,10 +272,12 @@ BillsHouseBillPokemonText:
 
 BillsHouseBillSSTicketText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_BILL
 	farcall BillsHousePrintBillSSTicketText
 	jp TextScriptEnd
 
 BillsHouseBillCheckOutMyRarePokemonText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_BILL
 	farcall BillsHousePrintBillCheckOutMyRarePokemonText
 	jp TextScriptEnd

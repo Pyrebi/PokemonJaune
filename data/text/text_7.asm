@@ -221,6 +221,141 @@ _PCGiftBoxFullText::
 	cont "BOITE!"
 	prompt
 
+_HoFGiftMonsText::
+	text "Les CHAMPIONS et"
+	line "le CONSEIL 4 te"
+	cont "confient leurs"
+	cont "#MON!"
+
+	para "13 #MON"
+	line "t'attendent dans"
+	cont "la BOITE!"
+	prompt
+
+_HoFGiftRocketText::
+	text "Il y a aussi un"
+	line "mot: Prends soin"
+	cont "de MIAOUSS!"
+	cont "JESSIE et JAMES"
+	prompt
+
+_HoFGiftBoxFullText::
+	text "Les CHAMPIONS ont"
+	line "un cadeau pour"
+	cont "toi: libère 13"
+	cont "places dans la"
+	cont "BOITE!"
+	prompt
+
+_PostLeagueGiftMomText::
+	text "MAMAN: Ce M.MIME"
+	line "m'aide beaucoup à"
+	cont "la maison..."
+
+	para "Mais je crois"
+	line "qu'il rêve"
+	cont "d'aventure."
+	cont "Emmène-le!"
+	prompt
+
+_PostLeagueGiftBillText::
+	text "LEO: Tu te"
+	line "souviens de mon"
+	cont "accident?"
+
+	para "Le MELOFEE avec"
+	line "qui j'ai été"
+	cont "fusionné ne veut"
+	cont "plus me quitter!"
+
+	para "Mais il t'admire,"
+	line "champion! Prends-"
+	cont "en soin!"
+	prompt
+
+_PostLeagueGiftFujiText::
+	text "M.FUJI: Ce petit"
+	line "OSSELAIT a perdu"
+	cont "sa mère à la TOUR"
+	cont "#MON..."
+
+	para "Grâce à toi, son"
+	line "esprit repose en"
+	cont "paix. Il veut te"
+	cont "suivre."
+	prompt
+
+_PostLeagueGiftChanseyText::
+	text "JOELLE: Mon"
+	line "LEVEINARD veut"
+	cont "voyager avec le"
+	cont "nouveau champion!"
+
+	para "Il saura soigner"
+	line "tes #MON."
+	prompt
+
+_PostLeagueGiftJennyText::
+	text "AGENT JENNY:"
+	line "Félicitations,"
+	cont "champion!"
+
+	para "Mon CANINOS a"
+	line "flairé un vrai"
+	cont "héros. Il veut"
+	cont "faire équipe avec"
+	cont "toi!"
+	prompt
+
+_PostLeagueGiftCopycatText::
+	text "La COPIEUSE: Un"
+	line "champion! Je vais"
+	cont "t'imiter!"
+
+	para "Mon METAMORPH,"
+	line "lui, imite tout"
+	cont "le monde. Prends-"
+	cont "le, il copiera"
+	cont "tes adversaires!"
+	prompt
+
+_PostLeagueGiftJigglypuffText::
+	text "RONDOUDOU: Rondou"
+	line "dou dou..."
+
+	para "Tu es le seul à"
+	line "avoir écouté sa"
+	cont "chanson jusqu'au"
+	cont "bout!"
+
+	para "RONDOUDOU veut te"
+	line "suivre!"
+	prompt
+
+_PostLeagueGiftMelanieText::
+	text "MELANIE: Ce"
+	line "SABELETTE avait"
+	cont "été abandonné..."
+
+	para "Il a retrouvé le"
+	line "sourire. Un"
+	cont "champion comme"
+	cont "toi saura le"
+	cont "rendre fort!"
+	prompt
+
+_PostLeagueGiftWardenText::
+	text "GARDIEN: Grâce à"
+	line "mon dentier, je"
+	cont "parle enfin bien!"
+
+	para "Ce KANGOUREX du"
+	line "PARC SAFARI veut"
+	cont "partir à"
+	cont "l'aventure avec"
+	cont "toi!"
+	prompt
+
 _PCHealedText::
 	text "Tes #MON sont"
 	line "en pleine forme!"

@@ -23,6 +23,7 @@ PewterPokecenterGentlemanText:
 
 PewterPokecenterJigglypuffText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_JIGGLYPUFF
 	farcall PewterJigglypuff
 	jp TextScriptEnd
 

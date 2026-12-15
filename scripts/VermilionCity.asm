@@ -296,5 +296,6 @@ VermilionCityHarborSignText:
 
 VermilionCityOfficerJennyText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_JENNY
 	farcall VermilionCityPrintOfficerJennyText
 	jp TextScriptEnd

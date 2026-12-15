@@ -13,6 +13,7 @@ CopycatsHouse2F_TextPointers:
 
 CopycatsHouse2FCopycatText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_COPYCAT
 	CheckEvent EVENT_GOT_TM31
 	jr nz, .got_item
 	ld a, TRUE

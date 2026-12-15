@@ -34,7 +34,11 @@
 	const_skip 8
 	const EVENT_OAK_GOT_PARCEL
 	const EVENT_GOT_OAKS_PARCEL
-	const_skip 22
+; cadeaux après la Ligue (emplacements inutilisés du jeu d'origine)
+	const EVENT_GOT_HOF_GIFT_MONS
+	const EVENT_POST_LEAGUE_GIFT_MOM ; + POST_LEAGUE_GIFT_*
+	const_skip 8 ; autres POST_LEAGUE_GIFT_*
+	const_skip 12
 	const EVENT_GOT_TM27
 	const EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	const EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0

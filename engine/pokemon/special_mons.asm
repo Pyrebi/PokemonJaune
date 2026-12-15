@@ -189,24 +189,71 @@ UpgradeStarterPikachu::
 ; #MON emblématiques de la série, donnés une fois au niveau 5 dans la BOITE
 ; la première fois qu'un PC est allumé (stars : voir MarkSpecialMon)
 DEF PC_GIFT_LEVEL EQU 5
+DEF POST_LEAGUE_GIFT_LEVEL EQU 30
 GivePCStarMons::
 	ld a, [wPCGiftsGiven]
 	and a
-	ret nz
+	jr nz, .hallOfFame
 	ld a, [wBoxCount]
 	cp MONS_PER_BOX - (PCGiftMons.end - PCGiftMons - 1) + 1
 	jr nc, .boxFull
+	ld hl, PCGiftMons
+	ld d, PC_GIFT_LEVEL
+	call SendGiftMonsToBox
+	ld hl, .giftText
+	call PrintText
+.hallOfFame
+; après la Ligue : les #MON des CHAMPIONS et du CONSEIL 4 (et le MIAOUSS de la TEAM ROCKET)
+	ld a, [wNumHoFTeams]
+	and a
+	ret z
+	CheckEvent EVENT_GOT_HOF_GIFT_MONS
+	ret nz
+	ld a, [wBoxCount]
+	cp MONS_PER_BOX - (HoFGiftMons.end - HoFGiftMons - 1) + 1
+	jr nc, .hofBoxFull
+	ld hl, HoFGiftMons
+	ld d, POST_LEAGUE_GIFT_LEVEL
+	call SendGiftMonsToBox
+	SetEvent EVENT_GOT_HOF_GIFT_MONS
+	ld hl, .hofGiftText
+	jp PrintText
+.boxFull
+	ld hl, .boxFullText
+	jp PrintText
+.hofBoxFull
+	ld hl, .hofBoxFullText
+	jp PrintText
+.giftText
+	text_far _PCGiftMonsText
+	sound_get_item_1
+	text_end
+.boxFullText
+	text_far _PCGiftBoxFullText
+	text_end
+.hofGiftText
+	text_far _HoFGiftMonsText
+	sound_get_item_1
+	text_far _HoFGiftRocketText
+	text_end
+.hofBoxFullText
+	text_far _HoFGiftBoxFullText
+	text_end
+
+; envoie dans la BOITE les #MON de la liste hl (terminée par -1) au niveau d,
+; sans demande de surnom ; marque wPCGiftsGiven (cadeau du PROF.CHEN) comme fait
+SendGiftMonsToBox:
 	ld a, $ff ; en cours (pas de demande de surnom)
 	ld [wPCGiftsGiven], a
-	ld hl, PCGiftMons
 .loop
 	ld a, [hli]
 	cp -1
 	jr z, .done
 	push hl
+	push de
 	ld [wCurPartySpecies], a
 	ld [wEnemyMonSpecies2], a
-	ld a, PC_GIFT_LEVEL
+	ld a, d
 	ld [wCurEnemyLevel], a
 	xor a
 	ld [wEnemyBattleStatus3], a
@@ -226,28 +273,110 @@ GivePCStarMons::
 	ld hl, wPokedexSeen
 	predef FlagActionPredef
 	callfar SendNewMonToBox
+	pop de
 	pop hl
 	jr .loop
 .done
 	ld a, 1
 	ld [wPCGiftsGiven], a
-	ld hl, .giftText
-	jp PrintText
-.boxFull
-	ld hl, .boxFullText
-	jp PrintText
-.giftText
-	text_far _PCGiftMonsText
-	sound_get_item_1
-	text_end
-.boxFullText
-	text_far _PCGiftBoxFullText
-	text_end
+	ret
 
 ; dans l'ordre inverse (chaque nouveau #MON prend la première place)
 PCGiftMons:
 	db SNORLAX, GRIMER, GASTLY, TAUROS, MANKEY, KRABBY, PIDGEY, CATERPIE, -1
 .end
+
+; MIAOUSS (TEAM ROCKET), PETER, AGATHA, ALDO, OLGA,
+; GIOVANNI, AUGUSTE, MORGANE, KOGA, ERIKA, MAJOR BOB, ONDINE, PIERRE
+HoFGiftMons:
+	db MEOWTH, DRATINI, ZUBAT, MACHOP, SEEL
+	db PERSIAN, MAGMAR, ABRA, KOFFING, ODDISH, RAICHU, STARYU, ONIX, -1
+.end
+
+; cadeau d'un personnage après la Ligue (e = numéro POST_LEAGUE_GIFT_*).
+; renvoie carry si le personnage a parlé du cadeau (son texte habituel est alors sauté)
+PostLeagueGift::
+	ld a, [wNumHoFTeams]
+	and a
+	ret z
+	ASSERT EVENT_POST_LEAGUE_GIFT_MOM + NUM_POST_LEAGUE_GIFTS <= $100
+	push de
+	ld a, e
+	add EVENT_POST_LEAGUE_GIFT_MOM
+	ld c, a
+	ld b, FLAG_TEST
+	ld hl, wEventFlags
+	predef FlagActionPredef
+	pop de
+	ld a, c
+	and a
+	ret nz ; déjà donné (carry nul)
+	push de
+	ld d, 0
+	ld hl, PostLeagueGiftMons
+	add hl, de
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	push af
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call PrintText
+	pop af
+	ld b, a
+	ld c, POST_LEAGUE_GIFT_LEVEL
+	call GivePokemon
+	pop de
+	jr nc, .notGiven
+	ld a, e
+	add EVENT_POST_LEAGUE_GIFT_MOM
+	ld c, a
+	ld b, FLAG_SET
+	ld hl, wEventFlags
+	predef FlagActionPredef
+.notGiven
+	scf
+	ret
+
+; #MON, texte d'introduction (dans l'ordre des POST_LEAGUE_GIFT_*)
+PostLeagueGiftMons:
+	dbw MR_MIME, .mom
+	dbw CLEFAIRY, .bill
+	dbw CUBONE, .fuji
+	dbw CHANSEY, .chansey
+	dbw GROWLITHE, .jenny
+	dbw DITTO, .copycat
+	dbw JIGGLYPUFF, .jigglypuff
+	dbw SANDSHREW, .melanie
+	dbw KANGASKHAN, .warden
+.mom
+	text_far _PostLeagueGiftMomText
+	text_end
+.bill
+	text_far _PostLeagueGiftBillText
+	text_end
+.fuji
+	text_far _PostLeagueGiftFujiText
+	text_end
+.chansey
+	text_far _PostLeagueGiftChanseyText
+	text_end
+.jenny
+	text_far _PostLeagueGiftJennyText
+	text_end
+.copycat
+	text_far _PostLeagueGiftCopycatText
+	text_end
+.jigglypuff
+	text_far _PostLeagueGiftJigglypuffText
+	text_end
+.melanie
+	text_far _PostLeagueGiftMelanieText
+	text_end
+.warden
+	text_far _PostLeagueGiftWardenText
+	text_end
 
 ; Pokémon spéciaux de l'équipe : 3 PP Plus sur chaque capacité (bits PP_UP_MASK),
 ; les PP correspondants sont ajoutés ensuite par HealParty (RestoreBonusPP)

@@ -69,6 +69,7 @@ MrFujisHouseNidorinoText:
 
 MrFujisHouseMrFujiText:
 	text_asm
+	post_league_gift POST_LEAGUE_GIFT_FUJI
 	CheckEvent EVENT_GOT_POKE_FLUTE
 	jr nz, .got_item
 	ld hl, .IThinkThisMayHelpYourQuestText

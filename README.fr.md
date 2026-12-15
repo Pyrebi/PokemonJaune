@@ -113,6 +113,16 @@
   la chambre), 8 Pokémon emblématiques de la série arrivent au niveau 5 dans la
   BOITE, en Pokémon « stars » : CHENIPAN, ROUCOOL, KRABBY, FEROSINGE, TAUROS,
   FANTOMINUS, TADMORV et RONFLEX (il faut 8 places libres dans la BOITE).
+- **Cadeaux après la Ligue** (Pokémon « stars » au niveau 30) :
+  - au premier PC allumé après le Panthéon, les CHAMPIONS et le CONSEIL 4
+    confient leurs Pokémon : ONIX (PIERRE), STARI (ONDINE), RAICHU (MAJOR BOB),
+    MYSTHERBE (ERIKA), SMOGO (KOGA), ABRA (MORGANE), MAGMAR (AUGUSTE), PERSIAN
+    (GIOVANNI), OTARIA (OLGA), MACHOC (ALDO), NOSFERAPTI (AGATHA), MINIDRACO
+    (PETER), plus le MIAOUSS de JESSIE et JAMES (il faut 13 places libres) ;
+  - en parlant aux personnages : M.MIME (MAMAN), MELOFEE (LEO), OSSELAIT
+    (M.FUJI), LEVEINARD (Centre de JADIELLE), CANINOS (AGENT JENNY, CARMIN),
+    METAMORPH (la COPIEUSE, SAFRANIA), RONDOUDOU (Centre d'ARGENTA), SABELETTE
+    (MELANIE, AZURIA), KANGOUREX (GARDIEN du PARC SAFARI).
 - **Rééquilibrage** (valeurs inspirées des jeux suivants) :
   - capacités : DARD-NUEE 25 (précision 95 %), VAMPIRISME 50, DOUBLE-DARD 30,
     LECHOUILLE 30, TORNADE de type VOL ;
