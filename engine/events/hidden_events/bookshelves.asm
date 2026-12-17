@@ -118,7 +118,21 @@ FieldItemAskAndUse::
 	ret nz
 	xor a
 	ld [wPseudoItemID], a
-	jp UseItem
+	call UseItem
+; COUPE ou SURF réussi : l'animation a refermé le texte, ne pas attendre
+; une touche sur la carte (sinon le jeu semble figé jusqu'à A ou B)
+	ld a, [wActionResultOrTookBattleTurn]
+	and a
+	ret z
+	ld a, [wCurItem]
+	cp SECATEUR
+	jr z, .noWait
+	cp SURFBOARD
+	ret nz
+.noWait
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	ret
 .askText
 	text_far _FieldItemAskText
 	text_end
